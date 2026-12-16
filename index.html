@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BBEPX</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: #171020 url("Фоо.JPG") center/cover no-repeat;
+}
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: rgba(10, 5, 20, 0.15);
+}
+
+.phone-box {
+  position: relative;
+  width: min(85vw, 390px);
+}
+
+.phone {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.start-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid white;
+  border-radius: 12px;
+  background: #24132f;
+  color: white;
+  padding: 13px 28px;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.start-button:active {
+  transform: translate(-50%, -50%) scale(0.95);
+}
+
+#game {
+  display: none;
+  width: 90%;
+  max-width: 500px;
+  padding: 25px;
+  background: rgba(15, 8, 25, 0.9);
+  border: 2px solid #a77bd1;
+  border-radius: 16px;
+  text-align: center;
+}
+
+#game button {
+  padding: 12px 25px;
+  margin-top: 15px;
+  background: #8e55bb;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  font-size: 17px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="start">
+  <div class="phone-box">
+    <img class="phone" src="Телефон.png" alt="Телефон">
+    <button class="start-button" onclick="startGame()">
+      НАЧАТЬ
+    </button>
+  </div>
+</div>
+
+<div class="screen" id="game">
+  <div id="dialogue">
+    <h2>BBEPX</h2>
+    <p>Ты просыпаешься в незнакомом месте...</p>
+    <button onclick="nextDialogue()">ДАЛЬШЕ</button>
+  </div>
+</div>
+
+<script>
+let step = 0;
+
+const dialogues = [
+  "Вокруг тихо. Только где-то вдали горят окна домов.",
+  "Ты замечаешь странную записку на земле.",
+  "На ней написано: «Тебе нужно найти дорогу».",
+
+];
+
+function startGame() {
+  document.getElementById("start").style.display = "none";
+  document.getElementById("game").style.display = "flex";
+}
+
+function nextDialogue() {
+  const text = document.querySelector("#dialogue p");
+
+  if (step < dialogues.length) {
+    text.textContent = dialogues[step];
+    step++;
+  } else {
+    text.textContent = "Продолжение скоро...";
+  }
+}
+</script>
+
+</body>
+</html>
