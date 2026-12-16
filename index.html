@@ -39,12 +39,15 @@ background-color: #171020;
 }
 
 .phone {
-  display: block;
-  width: 100%;
+  position: absolute;
+  width: 55%;
   height: auto;
-  transform: rotate(90deg);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
   object-fit: contain;
 }
+
 }
 
 .start-button {
@@ -56,10 +59,11 @@ background-color: #171020;
   border-radius: 12px;
   background: #24132f;
   color: white;
-  padding: 13px 28px;
-  font-size: 20px;
+  padding: 8px 16px;
+  font-size: 15px;
   font-weight: bold;
   cursor: pointer;
+}
 }
 
 .start-button:active {
