@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -49,30 +50,20 @@ body {
   height: auto;
   transform: none;
   mix-blend-mode: normal;
-}
-  
-
-.phone-box {
-  position: relative;
-  width: min(85vw, 380px);
-  margin: auto;
+  cursor: pointer;
 }
 
-.phone {
-  display: block;
-  width: 100%;
-  height: auto;
-  transform: none;
-  mix-blend-mode: normal;
-}
-  
 .phone-start {
   position: absolute;
   top: 55%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
   border: none;
+  padding: 0;
+  margin: 0;
   color: white;
   font-size: 15px;
   font-weight: bold;
@@ -113,8 +104,7 @@ body {
 
     <img class="phone" src="./Звезда.png"
          alt="Телефон"
-         onclick="startGame()"
-         style="cursor: pointer;">
+         onclick="startGame()">
 
     <button class="phone-start" onclick="startGame()">
       НАЧАТЬ
@@ -122,7 +112,7 @@ body {
 
   </div>
 </div>
-  
+
 <div class="screen" id="game">
   <div id="dialogue">
     <h2>BBEPX</h2>
