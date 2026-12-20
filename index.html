@@ -93,22 +93,19 @@ body {
   align-items: center;
 }
 
-/* Диалоговое окно */
+/* Диалоговое окно с твоей картинкой */
 
 #dialogue {
-  #dialogue {
   position: absolute;
   left: 4%;
   top: 50%;
   bottom: auto;
-  transform: translateY(0);
-
   width: 92%;
   height: 175px;
   padding: 22px 25px 12px;
 
-  background-image: url("./Диалоговое окно.jpeg");
-  background-size: 100% 410%;
+  background-image: url("./Диалоговое окно .png");
+  background-size: 100% 900%;
   background-position: center bottom;
   background-repeat: no-repeat;
 
@@ -117,31 +114,28 @@ body {
   justify-content: space-between;
   text-align: center;
   color: #000000;
-
-  border: none;
-  box-shadow: none;
-  border-radius: 0;
 }
 
-/* Текст диалога */
+/* Текст */
 
 #dialogue p {
-#dialogue p {
+  position: relative;
+  z-index: 2;
   margin: 12px 0;
   color: #000000;
   font-size: 19px;
   font-weight: bold;
   line-height: 1.4;
   text-align: center;
-}
+  pointer-events: none;
 }
 
-/* Большие невидимые области нажатия */
+/* Большие области нажатия */
 
 .dialogue-controls {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 3;
   display: flex;
   width: 100%;
   height: 100%;
@@ -151,7 +145,6 @@ body {
   flex: 1;
   width: 50%;
   height: 100%;
-
   display: flex;
   align-items: flex-end;
 
@@ -181,17 +174,33 @@ body {
   cursor: default;
 }
 
-/* Для телефонов */
+/* Планшеты и iPad */
 
-@media (max-width: 600px) {
+@media (min-width: 601px) {
   #dialogue {
-    bottom: 12%;
-    height: 155px;
-    padding: 18px 12px;
+    top: 50%;
+    height: 190px;
   }
 
   #dialogue p {
-    margin: 10px 38px 0;
+    font-size: 19px;
+  }
+}
+
+/* Телефоны */
+
+@media (max-width: 600px) {
+  #dialogue {
+    left: 4%;
+    top: 50%;
+    bottom: auto;
+    width: 92%;
+    height: 155px;
+    padding: 18px 16px 10px;
+  }
+
+  #dialogue p {
+    margin: 10px 0;
     font-size: 16px;
   }
 
