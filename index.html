@@ -4,18 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BBEPX</title>
+<title>Тесс2021</title>
 
 <style>
-
 * {
   box-sizing: border-box;
 }
 
-body {
+html, body {
   margin: 0;
-  min-height: 100vh;
+  width: 100%;
+  min-height: 100%;
   overflow: hidden;
+}
+
+body {
   font-family: Arial, sans-serif;
   color: white;
   background: #171020 url("./Молчат.jpeg") center / cover no-repeat;
@@ -24,9 +27,11 @@ body {
 /* ОБЩИЕ ЭКРАНЫ */
 
 .screen {
+  position: relative;
   width: 100%;
-  min-height: 100vh;
+  height: 100vh;
   height: 100dvh;
+  min-height: 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -92,11 +97,11 @@ body {
 #dialogue {
   position: absolute;
   left: 4%;
-  top: 50%;
+  top: 53%;
   transform: translateY(-50%);
 
   width: 92%;
-  height: clamp(155px, 23vh, 210px);
+  height: clamp(155px, 23vh, 220px);
 
   background-image: url("./Диалоговое окно .png");
   background-size: 100% 400%;
@@ -106,32 +111,32 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-
-  padding: 12px 20px 42px;
 }
 
 /* ТЕКСТ ДИАЛОГА */
 
-#dialogue p {
+#dialogue-text {
   position: absolute;
   left: 7%;
   right: 7%;
   top: 8%;
-  bottom: 27%;
+  bottom: 28%;
 
   margin: 0;
+  padding: 4px;
 
   display: flex;
   justify-content: center;
   align-items: center;
 
   color: #FFFFFF;
-  font-size: clamp(20px, 3vw, 32px);
+  font-size: clamp(19px, 3.5vw, 32px);
   font-weight: bold;
   line-height: 1.3;
   text-align: center;
 
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  overflow: hidden;
 
   text-shadow:
     0 0 4px rgba(255,255,255,0.9),
@@ -142,7 +147,7 @@ body {
   pointer-events: none;
 }
 
-/* КНОПКИ ВНУТРИ ОКНА */
+/* КНОПКИ ВНУТРИ РАМКИ */
 
 .dialogue-controls {
   position: absolute;
@@ -200,22 +205,27 @@ body {
 #rotate-message {
   display: none;
   position: absolute;
-  inset: 0;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 10;
 
-  background: rgba(20,10,35,0.96);
+  width: min(92%, 420px);
+  padding: 10px 15px;
+
+  background: rgba(35, 18, 55, 0.9);
+  border: 1px solid rgba(205,170,255,0.5);
+  border-radius: 14px;
 
   justify-content: center;
   align-items: center;
-  flex-direction: column;
+  gap: 12px;
 
   text-align: center;
-  padding: 25px;
 }
 
 .rotate-icon {
-  font-size: 65px;
-  margin-bottom: 20px;
+  font-size: 30px;
   animation: rotatePhone 2s ease-in-out infinite;
 }
 
@@ -223,7 +233,6 @@ body {
   0%, 20% {
     transform: rotate(0deg);
   }
-
   70%, 100% {
     transform: rotate(90deg);
   }
@@ -231,15 +240,16 @@ body {
 
 #rotate-message h2 {
   color: white;
-  font-size: clamp(22px, 5vw, 32px);
-  text-shadow: 0 0 12px #B78AFF;
-  margin: 0 0 12px;
+  font-size: 15px;
+  margin: 0 0 4px;
+  text-shadow: 0 0 8px #B78AFF;
 }
 
 #rotate-message p {
   color: #E7D9FF;
-  font-size: 17px;
-  line-height: 1.5;
+  font-size: 12px;
+  line-height: 1.3;
+  margin: 0;
 }
 
 /* ТЕЛЕФОН ВЕРТИКАЛЬНО */
@@ -251,25 +261,16 @@ body {
   }
 
   #dialogue {
-    display: none;
+    top: 58%;
+    width: 96%;
+    left: 2%;
+    height: clamp(150px, 23vh, 185px);
   }
 
-}
-
-/* ТЕЛЕФОН ГОРИЗОНТАЛЬНО */
-
-@media (max-width: 900px) and (orientation: landscape) {
-
-  #dialogue {
-    display: flex;
-    width: 94%;
-    left: 3%;
-    height: clamp(120px, 30vh, 155px);
-    padding: 10px 15px 38px;
-  }
-
-  #dialogue p {
-    font-size: clamp(16px, 3vw, 25px);
+  #dialogue-text {
+    font-size: clamp(18px, 5vw, 25px);
+    left: 7%;
+    right: 7%;
   }
 
   .dialogue-controls {
@@ -279,20 +280,45 @@ body {
 
   .dialogue-controls button {
     font-size: 12px;
-    padding: 3px 10px;
   }
-
 }
 
-/* МАЛЕНЬКИЙ ЭКРАН ПО ВЫСОТЕ */
+/* ТЕЛЕФОН ГОРИЗОНТАЛЬНО */
+
+@media (max-width: 900px) and (orientation: landscape) {
+
+  #dialogue {
+    width: 94%;
+    left: 3%;
+    top: 53%;
+    height: clamp(120px, 30vh, 165px);
+  }
+
+  #dialogue-text {
+    font-size: clamp(17px, 3.5vw, 26px);
+    top: 7%;
+    bottom: 29%;
+  }
+
+  .dialogue-controls {
+    bottom: 5%;
+    height: 25px;
+  }
+
+  .dialogue-controls button {
+    font-size: 12px;
+  }
+}
+
+/* ОЧЕНЬ НИЗКИЙ ЭКРАН */
 
 @media (max-height: 450px) and (orientation: landscape) {
 
   #dialogue {
-    height: 120px;
+    height: 115px;
   }
 
-  #dialogue p {
+  #dialogue-text {
     font-size: clamp(15px, 2.8vw, 22px);
   }
 
@@ -307,7 +333,7 @@ body {
     height: clamp(175px, 23vh, 220px);
   }
 
-  #dialogue p {
+  #dialogue-text {
     font-size: clamp(22px, 3vw, 32px);
   }
 
@@ -341,18 +367,16 @@ body {
 
 <div class="screen" id="game">
 
-  <!-- ПОДСКАЗКА ПОВЕРНУТЬ ТЕЛЕФОН -->
+  <!-- ПОДСКАЗКА -->
 
   <div id="rotate-message">
 
     <div class="rotate-icon">📱</div>
 
-    <h2>ПОВЕРНИ ТЕЛЕФОН</h2>
-
-    <p>
-      Переверни устройство горизонтально,<br>
-      чтобы продолжить приключение.
-    </p>
+    <div>
+      <h2>ПОВЕРНИ ТЕЛЕФОН</h2>
+      <p>Переверни устройство горизонтально</p>
+    </div>
 
   </div>
 
