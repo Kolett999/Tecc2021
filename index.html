@@ -14,7 +14,7 @@
 html, body {
   margin: 0;
   width: 100%;
-  min-height: 100%;
+  height: 100%;
   overflow: hidden;
 }
 
@@ -24,19 +24,15 @@ body {
   background: #171020 url("./Молчат.jpeg") center / cover no-repeat;
 }
 
-/* ОБЩИЕ ЭКРАНЫ */
-
 .screen {
   position: relative;
   width: 100%;
   height: 100vh;
   height: 100dvh;
-  min-height: 0;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  background: rgba(10, 5, 20, 0.15);
 }
 
 /* НАЧАЛЬНЫЙ ЭКРАН */
@@ -85,10 +81,7 @@ body {
   width: 100%;
   height: 100vh;
   height: 100dvh;
-  min-height: 0;
-  background: url("./снег.png") center / cover no-repeat;
-  justify-content: center;
-  align-items: center;
+  background: #171020 url("./снег.png") center / cover no-repeat;
   overflow: hidden;
 }
 
@@ -96,6 +89,8 @@ body {
 
 #dialogue {
   position: absolute;
+  z-index: 3;
+
   left: 4%;
   top: 53%;
   transform: translateY(-50%);
@@ -103,27 +98,29 @@ body {
   width: 92%;
   height: clamp(155px, 23vh, 220px);
 
+  /* Запасной фон, если картинка не загрузится */
+  background-color: rgba(25, 12, 45, 0.88);
+
   background-image: url("./Диалоговое окно .png");
   background-size: 100% 400%;
   background-position: center bottom;
   background-repeat: no-repeat;
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  border: 2px solid rgba(210, 180, 255, 0.65);
+  border-radius: 12px;
 }
 
-/* ТЕКСТ ДИАЛОГА */
+/* ТЕКСТ */
 
 #dialogue-text {
   position: absolute;
   left: 7%;
   right: 7%;
   top: 8%;
-  bottom: 28%;
+  bottom: 30%;
 
   margin: 0;
-  padding: 4px;
+  padding: 5px;
 
   display: flex;
   justify-content: center;
@@ -136,7 +133,7 @@ body {
   text-align: center;
 
   overflow-wrap: break-word;
-  overflow: hidden;
+  overflow: auto;
 
   text-shadow:
     0 0 4px rgba(255,255,255,0.9),
@@ -144,10 +141,9 @@ body {
     0 0 15px rgba(160,110,255,0.5);
 
   z-index: 2;
-  pointer-events: none;
 }
 
-/* КНОПКИ ВНУТРИ РАМКИ */
+/* КНОПКИ */
 
 .dialogue-controls {
   position: absolute;
@@ -182,7 +178,6 @@ body {
   touch-action: manipulation;
 
   text-shadow: 0 0 6px rgba(255,255,255,0.8);
-  -webkit-tap-highlight-color: transparent;
 }
 
 #back-button {
@@ -213,7 +208,7 @@ body {
   width: min(92%, 420px);
   padding: 10px 15px;
 
-  background: rgba(35, 18, 55, 0.9);
+  background: rgba(35, 18, 55, 0.95);
   border: 1px solid rgba(205,170,255,0.5);
   border-radius: 14px;
 
@@ -230,19 +225,14 @@ body {
 }
 
 @keyframes rotatePhone {
-  0%, 20% {
-    transform: rotate(0deg);
-  }
-  70%, 100% {
-    transform: rotate(90deg);
-  }
+  0%, 20% { transform: rotate(0deg); }
+  70%, 100% { transform: rotate(90deg); }
 }
 
 #rotate-message h2 {
   color: white;
   font-size: 15px;
   margin: 0 0 4px;
-  text-shadow: 0 0 8px #B78AFF;
 }
 
 #rotate-message p {
@@ -255,7 +245,6 @@ body {
 /* ТЕЛЕФОН ВЕРТИКАЛЬНО */
 
 @media (max-width: 600px) and (orientation: portrait) {
-
   #rotate-message {
     display: flex;
   }
@@ -269,12 +258,9 @@ body {
 
   #dialogue-text {
     font-size: clamp(18px, 5vw, 25px);
-    left: 7%;
-    right: 7%;
   }
 
   .dialogue-controls {
-    bottom: 5%;
     height: 25px;
   }
 
@@ -286,7 +272,6 @@ body {
 /* ТЕЛЕФОН ГОРИЗОНТАЛЬНО */
 
 @media (max-width: 900px) and (orientation: landscape) {
-
   #dialogue {
     width: 94%;
     left: 3%;
@@ -296,12 +281,9 @@ body {
 
   #dialogue-text {
     font-size: clamp(17px, 3.5vw, 26px);
-    top: 7%;
-    bottom: 29%;
   }
 
   .dialogue-controls {
-    bottom: 5%;
     height: 25px;
   }
 
@@ -310,10 +292,9 @@ body {
   }
 }
 
-/* ОЧЕНЬ НИЗКИЙ ЭКРАН */
+/* НИЗКИЙ ЭКРАН */
 
 @media (max-height: 450px) and (orientation: landscape) {
-
   #dialogue {
     height: 115px;
   }
@@ -321,13 +302,11 @@ body {
   #dialogue-text {
     font-size: clamp(15px, 2.8vw, 22px);
   }
-
 }
 
 /* ПЛАНШЕТЫ */
 
 @media (min-width: 601px) {
-
   #dialogue {
     width: 92%;
     height: clamp(175px, 23vh, 220px);
@@ -336,7 +315,6 @@ body {
   #dialogue-text {
     font-size: clamp(22px, 3vw, 32px);
   }
-
 }
 
 </style>
@@ -347,7 +325,6 @@ body {
 <!-- НАЧАЛЬНЫЙ ЭКРАН -->
 
 <div class="screen" id="start">
-
   <div class="phone-box">
 
     <img class="phone"
@@ -360,43 +337,31 @@ body {
     </button>
 
   </div>
-
 </div>
 
 <!-- ИГРОВОЙ ЭКРАН -->
 
 <div class="screen" id="game">
 
-  <!-- ПОДСКАЗКА -->
-
   <div id="rotate-message">
-
     <div class="rotate-icon">📱</div>
-
     <div>
       <h2>ПОВЕРНИ ТЕЛЕФОН</h2>
       <p>Переверни устройство горизонтально</p>
     </div>
-
   </div>
-
-  <!-- ДИАЛОГ -->
 
   <div id="dialogue">
 
-    <p id="dialogue-text">
-      Ты просыпаешься в незнакомом месте...
-    </p>
+    <p id="dialogue-text"></p>
 
     <div class="dialogue-controls">
 
-      <button id="back-button"
-              onclick="previousDialogue()">
+      <button id="back-button" onclick="previousDialogue()">
         НАЗАД
       </button>
 
-      <button id="next-button"
-              onclick="nextDialogue()">
+      <button id="next-button" onclick="nextDialogue()">
         ДАЛЬШЕ
       </button>
 
@@ -418,21 +383,18 @@ const dialogues = [
 ];
 
 function startGame() {
-
   document.getElementById("start").style.display = "none";
-
   document.getElementById("game").style.display = "flex";
 
+  step = 0;
   updateDialogue();
 
   if (screen.orientation && screen.orientation.lock) {
     screen.orientation.lock("landscape").catch(() => {});
   }
-
 }
 
 function updateDialogue() {
-
   document.getElementById("dialogue-text").textContent =
     dialogues[step];
 
@@ -441,25 +403,20 @@ function updateDialogue() {
 
   document.getElementById("next-button").disabled =
     step === dialogues.length - 1;
-
 }
 
 function nextDialogue() {
-
   if (step < dialogues.length - 1) {
     step++;
     updateDialogue();
   }
-
 }
 
 function previousDialogue() {
-
   if (step > 0) {
     step--;
     updateDialogue();
   }
-
 }
 
 </script>
